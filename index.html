@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时搜索过滤</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="theme-switcher" id="themeSwitcher">
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="切换主题">
+            <svg id="themeIconDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+        <div class="theme-menu" id="themeMenu">
+            <div class="theme-menu-header">选择主题</div>
+            <div class="theme-option" data-theme="dark">
+                <div class="theme-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </div>
+                <span class="theme-label">深色主题</span>
+                <div class="theme-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+            <div class="theme-option" data-theme="light">
+                <div class="theme-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </div>
+                <span class="theme-label">浅色主题</span>
+                <div class="theme-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+            <div class="theme-option" data-theme="ocean">
+                <div class="theme-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12c.7-1 1.7-1.9 3-2.5 1.3-.6 2.7-.9 4.1-.9 1.4 0 2.8.3 4.1.9 1.3.6 2.3 1.5 3 2.5-.7 1-1.7 1.9-3 2.5-1.3.6-2.7.9-4.1.9-1.4 0-2.8-.3-4.1-.9-1.3-.6-2.3-1.5-3-2.5z"></path>
+                        <path d="M2 17c.7-1 1.7-1.9 3-2.5 1.3-.6 2.7-.9 4.1-.9 1.4 0 2.8.3 4.1.9 1.3.6 2.3 1.5 3 2.5-.7 1-1.7 1.9-3 2.5-1.3.6-2.7.9-4.1.9-1.4 0-2.8-.3-4.1-.9-1.3-.6-2.3-1.5-3-2.5z"></path>
+                    </svg>
+                </div>
+                <span class="theme-label">海洋蓝</span>
+                <div class="theme-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+            <div class="theme-option" data-theme="forest">
+                <div class="theme-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </div>
+                <span class="theme-label">森林绿</span>
+                <div class="theme-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="header">
+            <h1>实时搜索过滤系统</h1>
+            <p>支持大数据量丝滑交互</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="search-trigger" id="searchTrigger">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span class="search-placeholder">按 Ctrl+K 或点击搜索...</span>
+                <span class="shortcut">Ctrl+K</span>
+            </div>
+            
+            <div class="stats-panel" id="statsPanel">
+                <div class="stat-item">
+                    <span class="stat-label">总数据量</span>
+                    <span class="stat-value" id="totalCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">搜索耗时</span>
+                    <span class="stat-value" id="searchTime">0ms</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">匹配结果</span>
+                    <span class="stat-value" id="matchCount">0</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-backdrop" id="searchBackdrop"></div>
+        <div class="search-panel">
+            <div class="search-header">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon-input" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="输入关键词搜索..."
+                        autocomplete="off"
+                    >
+                    <div class="search-loading" id="searchLoading" style="display: none;">
+                        <svg class="spinner" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                        </svg>
+                    </div>
+                    <button class="search-clear" id="searchClear" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <button class="search-close" id="searchClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="search-body">
+                <div class="search-results" id="searchResults">
+                    <div class="virtual-scroll-container" id="virtualScrollContainer">
+                        <div class="virtual-scroll-spacer" id="virtualScrollSpacer"></div>
+                        <div class="virtual-scroll-content" id="virtualScrollContent"></div>
+                    </div>
+                </div>
+                
+                <div class="search-empty" id="searchEmpty" style="display: none;">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                        <path d="M8 11h6"></path>
+                    </svg>
+                    <p>没有找到匹配的结果</p>
+                    <span class="empty-hint">请尝试其他关键词</span>
+                </div>
+                
+                <div class="search-initial" id="searchInitial">
+                    <div class="search-history" id="searchHistory">
+                        <h4>搜索历史</h4>
+                        <div class="history-list" id="historyList"></div>
+                    </div>
+                    <div class="search-suggestions">
+                        <h4>热门搜索</h4>
+                        <div class="suggestion-tags" id="suggestionTags"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-footer">
+                <div class="footer-left">
+                    <span class="result-count" id="resultCount">0 个结果</span>
+                    <span class="render-info" id="renderInfo"></span>
+                </div>
+                <div class="footer-right">
+                    <span class="shortcut-hint">
+                        <kbd>↑</kbd><kbd>↓</kbd> 导航
+                    </span>
+                    <span class="shortcut-hint">
+                        <kbd>Enter</kbd> 选择
+                    </span>
+                    <span class="shortcut-hint">
+                        <kbd>Esc</kbd> 关闭
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
