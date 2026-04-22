@@ -479,6 +479,7 @@ class SearchApp {
         
         this.DATA_COUNT = 50000;
         this.elements = {};
+        this.currentSearchId = 0;
         
         this.init();
     }
@@ -632,9 +633,14 @@ class SearchApp {
     }
 
     async performSearch(keyword) {
+        const searchId = ++this.currentSearchId;
         const startTime = performance.now();
         const result = await this.searchEngine.search(keyword);
         const totalTime = performance.now() - startTime;
+        
+        if (searchId !== this.currentSearchId) {
+            return;
+        }
         
         this.elements.searchLoading.style.display = 'none';
         
