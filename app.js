@@ -254,7 +254,15 @@ class VirtualScroll {
         this.items = items;
         this.selectedIndex = -1;
         this.updateSpacer();
-        this.render();
+        
+        const containerHeight = this.container.clientHeight;
+        if (containerHeight <= 0) {
+            requestAnimationFrame(() => {
+                this.render();
+            });
+        } else {
+            this.render();
+        }
     }
 
     updateSpacer() {
@@ -270,7 +278,11 @@ class VirtualScroll {
 
     render() {
         const scrollTop = this.container.scrollTop;
-        const containerHeight = this.container.clientHeight;
+        let containerHeight = this.container.clientHeight;
+        
+        if (containerHeight <= 0) {
+            containerHeight = 400;
+        }
         
         const startIndex = Math.max(0, Math.floor(scrollTop / this.itemHeight) - this.buffer);
         const endIndex = Math.min(

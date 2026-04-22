@@ -395,6 +395,7 @@ body {
     display: none;
     flex: 1;
     overflow: hidden;
+    flex-direction: column;
 }
 
 .search-results.active {
