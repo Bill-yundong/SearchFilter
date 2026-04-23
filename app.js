@@ -311,7 +311,12 @@ class VirtualScroll {
         this.selectedIndex = index;
         
         const scrollTop = this.container.scrollTop;
-        const containerHeight = this.container.clientHeight;
+        let containerHeight = this.container.clientHeight;
+        
+        if (containerHeight <= 0) {
+            containerHeight = 400;
+        }
+        
         const itemTop = index * this.itemHeight;
         const itemBottom = itemTop + this.itemHeight;
         
@@ -329,12 +334,22 @@ class VirtualScroll {
     }
 
     selectNext() {
-        const nextIndex = Math.min(this.selectedIndex + 1, this.items.length - 1);
+        let nextIndex;
+        if (this.selectedIndex === -1) {
+            nextIndex = 0;
+        } else {
+            nextIndex = Math.min(this.selectedIndex + 1, this.items.length - 1);
+        }
         this.setSelectedIndex(nextIndex);
     }
 
     selectPrev() {
-        const prevIndex = Math.max(this.selectedIndex - 1, 0);
+        let prevIndex;
+        if (this.selectedIndex === -1) {
+            prevIndex = Math.max(0, this.items.length - 1);
+        } else {
+            prevIndex = Math.max(this.selectedIndex - 1, 0);
+        }
         this.setSelectedIndex(prevIndex);
     }
 
@@ -631,15 +646,28 @@ class SearchApp {
             this.showInitialState();
         });
 
+        let clickTimeout = null;
+        
         this.elements.virtualScrollContent.addEventListener('click', (e) => {
             const itemEl = e.target.closest('.search-result-item');
             if (itemEl) {
                 const index = parseInt(itemEl.dataset.index, 10);
-                this.virtualScroll.setSelectedIndex(index);
-                const item = this.virtualScroll.getSelectedItem();
-                if (item) {
-                    this.selectItem(item);
+                
+                if (clickTimeout) {
+                    clearTimeout(clickTimeout);
+                    clickTimeout = null;
+                    const item = this.virtualScroll.items[index];
+                    if (item) {
+                        this.selectItem(item);
+                    }
+                    return;
                 }
+                
+                this.virtualScroll.setSelectedIndex(index);
+                
+                clickTimeout = setTimeout(() => {
+                    clickTimeout = null;
+                }, 300);
             }
         });
     }
@@ -665,14 +693,25 @@ class SearchApp {
             this.showEmptyState();
         } else {
             this.showResultsState();
-            this.virtualScroll.setItems(results);
             
-            if (results.length > 0) {
-                this.virtualScroll.setSelectedIndex(0);
-            }
-            
-            this.elements.resultCount.textContent = `${results.length} 个结果`;
-            this.elements.renderInfo.textContent = `渲染: ${Math.min(results.length, 20)} 项 (虚拟滚动)`;
+            requestAnimationFrame(() => {
+                if (searchId !== this.currentSearchId) {
+                    return;
+                }
+                
+                this.virtualScroll.setItems(results);
+                
+                if (results.length > 0) {
+                    requestAnimationFrame(() => {
+                        if (searchId === this.currentSearchId) {
+                            this.virtualScroll.setSelectedIndex(0);
+                        }
+                    });
+                }
+                
+                this.elements.resultCount.textContent = `${results.length} 个结果`;
+                this.elements.renderInfo.textContent = `渲染: ${Math.min(results.length, 20)} 项 (虚拟滚动)`;
+            });
         }
         
         this.addToHistory(keyword);
